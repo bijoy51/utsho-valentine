@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 A Special Question 💖</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #fce4ec, #f8bbd0, #f48fb1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts background */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            animation: floatUp linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .card-container {
+            position: relative;
+            z-index: 10;
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px 36px;
+            box-shadow: 0 20px 60px rgba(233, 30, 99, 0.2), 0 8px 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            max-width: 420px;
+            width: 90vw;
+            animation: cardAppear 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: none;
+        }
+
+        .card.active {
+            display: block;
+        }
+
+        @keyframes cardAppear {
+            0% {
+                transform: scale(0.3) translateY(50px);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .card-image {
+            width: 100%;
+            max-width: 320px;
+            height: 270px;
+            border-radius: 16px;
+            object-fit: cover;
+            margin-bottom: 28px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .card h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #2d2d2d;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .card p.subtitle {
+            font-size: 18px;
+            color: #555;
+            margin-top: 12px;
+            font-weight: 600;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #e91e63, #ec407a);
+            color: white;
+            border: none;
+            padding: 14px 48px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(233, 30, 99, 0.4);
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 28px rgba(233, 30, 99, 0.5);
+            background: linear-gradient(135deg, #c2185b, #e91e63);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #bdbdbd, #9e9e9e);
+            color: white;
+            border: none;
+            padding: 14px 48px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            transition: all 0.15s ease;
+            position: absolute;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 100;
+        }
+
+        .btn-no-wrapper {
+            position: relative;
+            height: 52px;
+            width: 140px;
+        }
+
+        /* Card 2 specific styles */
+        #card2 h1 {
+            font-size: 30px;
+            color: #c2185b;
+        }
+
+        #card2 .subtitle {
+            font-size: 17px;
+            color: #777;
+            margin-top: 16px;
+        }
+
+        /* Confetti */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Sparkle animation on yes card */
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        .sparkle {
+            position: absolute;
+            font-size: 24px;
+            animation: sparkle 1.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <div class="card-container">
+        <!-- Card 1: The Question -->
+        <div class="card active" id="card1">
+            <img
+                class="card-image"
+                src="utsho2.jpg"
+                alt="Us together"
+            >
+            <h1>Will you be my Valentine? 💖</h1>
+            <div class="buttons">
+                <button class="btn-yes" id="btnYes" onclick="sayYes()">Yes 💕</button>
+                <div class="btn-no-wrapper">
+                    <button class="btn-no" id="btnNo" onmouseover="runAway()" onclick="runAway()">No</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2: The Celebration -->
+        <div class="card" id="card2">
+            <img
+                class="card-image"
+                src="utsho1.jpg"
+                alt="Us laughing"
+            >
+            <h1>I knew you'd say yes!</h1>
+            <p class="subtitle">And yet they say I got no rizz 🥰✍️</p>
+        </div>
+    </div>
+
+    <!-- Confetti container -->
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <script>
+        // Create floating hearts in background
+        function createFloatingHearts() {
+            const container = document.getElementById('heartsBg');
+            const hearts = ['💖', '💗', '💕', '💓', '💘', '❤️', '🩷', '💝'];
+
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('span');
+                heart.className = 'floating-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.fontSize = (Math.random() * 20 + 12) + 'px';
+                heart.style.animationDuration = (Math.random() * 8 + 6) + 's';
+                heart.style.animationDelay = (Math.random() * 10) + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        createFloatingHearts();
+
+        // No button runs away on hover
+        function runAway() {
+            const btn = document.getElementById('btnNo');
+            const maxX = window.innerWidth - 150;
+            const maxY = window.innerHeight - 60;
+
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+
+            btn.style.position = 'fixed';
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+            btn.style.transition = 'all 0.15s ease';
+            btn.style.zIndex = '9999';
+        }
+
+        // Yes button click handler
+        function sayYes() {
+            const card1 = document.getElementById('card1');
+            const card2 = document.getElementById('card2');
+            const btnNo = document.getElementById('btnNo');
+
+            // Hide the runaway no button
+            btnNo.style.display = 'none';
+
+            // Transition cards
+            card1.style.animation = 'none';
+            card1.classList.remove('active');
+
+            setTimeout(() => {
+                card2.classList.add('active');
+                card2.style.animation = 'cardAppear 0.8s cubic-bezier(0.34, 1.56, 0.64, 1)';
+
+                // Launch confetti!
+                launchConfetti();
+
+                // Change background to more celebratory
+                document.body.style.background = 'linear-gradient(135deg, #fce4ec, #f8bbd0, #e1bee7, #f48fb1)';
+            }, 200);
+        }
+
+        // Confetti celebration
+        function launchConfetti() {
+            const container = document.getElementById('confettiContainer');
+            const colors = ['#e91e63', '#ff5722', '#ff9800', '#ffc107', '#e91e63', '#9c27b0', '#f44336', '#ff69b4'];
+            const shapes = ['💖', '💕', '✨', '🎉', '💗', '🩷'];
+
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+
+                    // Randomly choose between shape and colored square
+                    if (Math.random() > 0.4) {
+                        confetti.style.width = (Math.random() * 10 + 6) + 'px';
+                        confetti.style.height = (Math.random() * 10 + 6) + 'px';
+                        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                        confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                    } else {
+                        confetti.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+                        confetti.style.fontSize = (Math.random() * 16 + 12) + 'px';
+                        confetti.style.background = 'none';
+                        confetti.style.width = 'auto';
+                        confetti.style.height = 'auto';
+                    }
+
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+
+                    container.appendChild(confetti);
+
+                    // Clean up after animation
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 30);
+            }
+        }
+
+        // Also make No button run away on touch for mobile
+        document.getElementById('btnNo').addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            runAway();
+        });
+    </script>
+</body>
+</html>
